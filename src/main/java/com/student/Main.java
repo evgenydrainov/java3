@@ -1,16 +1,27 @@
 package com.student;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
         int n = 10000;
-        ArrayList<Integer> list = new ArrayList<>();
+
+        List<Integer> arrayList = new ArrayList<>();
         long start = System.nanoTime();
         for (int i = 0; i < n; i++) {
-            list.add(i);
+            arrayList.add(i);
         }
-        long elapsed = System.nanoTime() - start;
-        System.out.println("ArrayList add " + n + " times: " + elapsed + " ns");
+        long arrayListTime = System.nanoTime() - start;
+        System.out.println("ArrayList add " + n + " times: " + arrayListTime + " ns");
+
+        List<Integer> linkedList = new LinkedList<>();
+        start = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            linkedList.add(i);
+        }
+        long linkedListTime = System.nanoTime() - start;
+        System.out.println("LinkedList add " + n + " times: " + linkedListTime + " ns");
     }
 }
