@@ -3,25 +3,38 @@ package com.student;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
         int n = 10000;
 
-        List<Integer> arrayList = new ArrayList<>();
+        runBenchmark("ArrayList", new ArrayList<>(), n);
+        runBenchmark("LinkedList", new LinkedList<>(), n);
+    }
+
+    private static void runBenchmark(String name, List<Integer> list, int n) {
         long start = System.nanoTime();
         for (int i = 0; i < n; i++) {
-            arrayList.add(i);
+            list.add(i);
         }
-        long arrayListTime = System.nanoTime() - start;
-        System.out.println("ArrayList add " + n + " times: " + arrayListTime + " ns");
+        long addTime = System.nanoTime() - start;
 
-        List<Integer> linkedList = new LinkedList<>();
+        Random random = new Random(42);
         start = System.nanoTime();
         for (int i = 0; i < n; i++) {
-            linkedList.add(i);
+            list.get(random.nextInt(list.size()));
         }
-        long linkedListTime = System.nanoTime() - start;
-        System.out.println("LinkedList add " + n + " times: " + linkedListTime + " ns");
+        long getTime = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            list.remove(list.size() - 1);
+        }
+        long removeTime = System.nanoTime() - start;
+
+        System.out.println(name + " add: " + addTime + " ns");
+        System.out.println(name + " get: " + getTime + " ns");
+        System.out.println(name + " remove: " + removeTime + " ns");
     }
 }
