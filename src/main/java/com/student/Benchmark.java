@@ -35,7 +35,7 @@ public class Benchmark {
     public long measureRemove(List<Integer> list) {
         long start = System.nanoTime();
         for (int i = 0; i < iterations; i++) {
-            list.remove(list.size() - 1);
+            list.remove(0);
         }
         return System.nanoTime() - start;
     }
