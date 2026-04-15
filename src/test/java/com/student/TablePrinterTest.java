@@ -16,7 +16,8 @@ class TablePrinterTest {
         assertTrue(output.contains("Collection"));
         assertTrue(output.contains("Operation"));
         assertTrue(output.contains("Iterations"));
-        assertTrue(output.contains("Time"));
+        assertTrue(output.contains("Time (ns)"));
+        assertTrue(output.contains("Time (ms)"));
     }
 
     @Test
