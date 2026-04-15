@@ -6,12 +6,14 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        int n = 10000;
-        Benchmark benchmark = new Benchmark(n);
+        int[] sizes = {1000, 2000, 5000};
         List<BenchmarkResult> results = new ArrayList<>();
 
-        collectResults("ArrayList", new ArrayList<>(), benchmark, results);
-        collectResults("LinkedList", new LinkedList<>(), benchmark, results);
+        for (int size : sizes) {
+            Benchmark benchmark = new Benchmark(size);
+            collectResults("ArrayList", new ArrayList<>(), benchmark, results);
+            collectResults("LinkedList", new LinkedList<>(), benchmark, results);
+        }
 
         new TablePrinter().print(results);
     }
